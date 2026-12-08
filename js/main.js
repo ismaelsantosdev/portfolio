@@ -27,10 +27,9 @@ addEventListener('keydown', e => {
 matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
 /* Celular: menos texto de uma vez.
-   "Mais sobre mim" fecha e os serviços viram acordeão (só o primeiro aberto).
+   Os serviços viram acordeão (só o primeiro aberto).
    No desktop tudo fica aberto. Sem JavaScript, tudo aparece aberto. */
 const mobile = matchMedia('(max-width: 760px)');
-const aboutMore = document.querySelector('.about-more');
 const services = [...document.querySelectorAll('.service')];
 let refreshScroll = () => {};
 
@@ -44,7 +43,6 @@ function setService(item, open) {
 
 function applyLayout() {
   const m = mobile.matches;
-  if (aboutMore) aboutMore.open = !m;
   services.forEach((item, i) => {
     item.querySelector('.service-toggle').disabled = !m;
     setService(item, !m || i === 0);
@@ -59,7 +57,6 @@ services.forEach(item => {
     setTimeout(refreshScroll, 500);
   });
 });
-aboutMore?.addEventListener('toggle', () => setTimeout(refreshScroll, 50));
 mobile.addEventListener('change', applyLayout);
 applyLayout();
 
@@ -131,9 +128,9 @@ async function initMotion() {
 
   // Entrada da apresentação: o único momento coreografado da página
   gsap.from('.hero-text > *', { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 });
-  gsap.from('.hero-visual img', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.15 });
+  gsap.from('.hero-stage', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.15 });
 
-  revealOnScroll(gsap, '.section-head, .demo, .service, .steps li, .contact .container > *');
+  revealOnScroll(gsap, '.about-photo, .about-text, .section-head, .demo, .service, .steps li, .contact .container > *');
   return { gsap, ScrollTrigger };
 }
 
@@ -174,22 +171,31 @@ async function initGallery(motion) {
   }
 }
 
-/* Símbolo </> em 3D (Three.js) ao redor da ilustração, carregada quando o navegador estiver livre */
-function initScene() {
-  const canvas = document.getElementById('code-mark');
-  if (!canvas) return;
-  const start = () => import('./scene.js')
-    .then(({ createCodeMark }) => createCodeMark(canvas, { still, anchor: document.querySelector('.hero-visual img') }))
-    .catch(err => console.warn('[portfolio] cena 3D indisponível', err));
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-  else setTimeout(start, 600);
+/* Nome gigante que vira poeira com a rolagem (espera a fonte Geist para medir certo) */
+function initNameDust() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  (document.fonts?.ready ?? Promise.resolve())
+    .then(() => import('./dust.js'))
+    .then(({ createNameDust }) => createNameDust(hero, { still }))
+    .catch(err => console.warn('[portfolio] efeito do nome indisponível', err));
+}
+initNameDust();
+
+/* Boneco 3D (Three.js) com olhar no cursor e reveal líquido da foto real */
+function initAvatar() {
+  const stage = document.querySelector('.hero-stage');
+  if (!stage) return;
+  import('./avatar.js')
+    .then(({ createAvatar }) => createAvatar(stage, { still }))
+    .catch(err => console.warn('[portfolio] boneco 3D indisponível, mantendo a foto', err));
 }
 
 (async () => {
+  initAvatar();
   let motion = null;
   try { motion = await initMotion(); }
   catch (err) { console.warn('[portfolio] animações indisponíveis', err); }
   try { await initGallery(motion); }
   catch (err) { console.warn('[portfolio] galeria React indisponível, mantendo lista estática', err); }
-  initScene();
 })();

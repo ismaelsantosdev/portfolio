@@ -32,13 +32,13 @@ A young developer who combines code, design and AI to give small businesses a re
 ## Brand Commitments
 
 - Personal brand "Creative Dev": carbon black #101112, lime #B9FF36, off-white #F5F5F0. User confirmed (2026-11-24) to keep it, with lime used sparingly.
-- Caricature illustrations of Ismael exist; user chose to keep only one on the site.
+- Caricature illustrations of Ismael exist, but the site no longer shows them (2026-12-08): the hero uses a 3D avatar of him and the rest of the page uses only real photos.
 - Voice: direct, friendly, Portuguese (pt-BR), speaking to a business owner, no jargon.
 - User asked for a minimalist, professional result referencing Apple and Awwwards-level sites.
 
 ## Evidence on Hand
 
-- `img/`: screenshots of Nobre Barbearia, Trattoria Bella, Login Rota Livre; São Tarcísio shirt; three caricatures.
+- `img/`: screenshots of Nobre Barbearia, Trattoria Bella, Login Rota Livre; São Tarcísio shirt; real photo `ismael-foto.webp` (casual, stadium). `avatar.webp`: AI-generated 3D-style portrait of him (user chose it over a real-time 3D model, 2026-12-08), split into layers for the hero.
 - No metrics, testimonials or client results exist. Never invent them.
 
 ## Product Principles

@@ -28,8 +28,6 @@
     "react": "https://esm.sh/react@18.3.1",
     "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
     "htm": "https://esm.sh/htm@3.1.1",
-    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
     "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs",
     "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
     "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
@@ -65,7 +63,8 @@
 </header>
 
 <main id="conteudo">
-  <section class="container hero" id="sobre" aria-labelledby="hero-title">
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="container hero-grid">
     <div class="hero-text">
       <h1 id="hero-title">Sites que fazem o seu negócio <span class="accent">aparecer.</span></h1>
       <p class="hero-lead">Oi, eu sou o Ismael dos Santos, de João Pessoa (PB). Crio sites, landing pages e design digital para pequenos negócios que ainda dependem só do Instagram.</p>
@@ -78,23 +77,33 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <details class="about-more" open>
-        <summary>Mais sobre mim
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="about-more-body">
-          <p class="hero-more">Estou migrando de carreira para o desenvolvimento <span class="nowrap">front-end</span> e estudo Análise e Desenvolvimento de Sistemas na Estácio. Junto código, design e inteligência artificial para entregar sites bonitos, rápidos e que funcionam de verdade para quem está do outro lado da tela: o seu cliente.</p>
-          <dl class="kit">
-            <div><dt>Tecnologias</dt><dd>HTML, CSS, JavaScript, React, Git e GitHub</dd></div>
-            <div><dt>Ferramentas</dt><dd>Figma, Claude, ElevenLabs, IA generativa</dd></div>
-          </dl>
-        </div>
-      </details>
     </div>
-    <figure class="hero-visual">
-      <canvas id="code-mark" aria-hidden="true"></canvas>
-      <img src="img/ismael-celular.webp" alt="Ilustração do Ismael sorrindo e mostrando no celular o site da Nobre Barbearia" width="620" height="906" fetchpriority="high" decoding="async">
-    </figure>
+    <!-- Retrato 3D do Ismael (js/avatar.js): camadas geradas a partir de img/avatar.webp; o rastro do cursor abre o verde-lima por baixo -->
+    <figure class="hero-stage" data-base="img/avatar-base.webp" data-iris="img/avatar-iris.webp" data-maps="img/avatar-maps.png">
+      <img class="stage-photo" src="img/avatar.webp" alt="Retrato do Ismael em estilo 3D, de óculos, barba e terno" width="1122" height="1402" fetchpriority="high" decoding="async">
+      <canvas id="avatar" aria-hidden="true"></canvas>    </figure>
+    </div>
+    <div class="container hero-name-wrap">
+      <p class="hero-name" aria-hidden="true">Ismael Santos</p>
+    </div>
+    <canvas class="name-dust" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="section about" id="sobre" aria-labelledby="sobre-title">
+    <div class="container about-grid">
+      <figure class="about-photo">
+        <img src="img/ismael-foto.webp" alt="Ismael em pé, sorrindo, com a camisa do Flamengo, apoiado na grade de um estádio" width="750" height="1000" loading="lazy" decoding="async">
+      </figure>
+      <div class="about-text">
+        <h2 id="sobre-title">Prazer, eu sou o Ismael.</h2>
+        <p class="about-lead">Estou migrando de carreira para o desenvolvimento <span class="nowrap">front-end</span> e estudo Análise e Desenvolvimento de Sistemas na Estácio.</p>
+        <p>Junto código, design e inteligência artificial para entregar sites bonitos, rápidos e que funcionam de verdade para quem está do outro lado da tela: o seu cliente.</p>
+        <dl class="kit">
+          <div><dt>Tecnologias</dt><dd>HTML, CSS, JavaScript, React, Git e GitHub</dd></div>
+          <div><dt>Ferramentas</dt><dd>Figma, Claude, ElevenLabs, IA generativa</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="google" aria-labelledby="google-title">
