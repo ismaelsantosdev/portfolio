@@ -101,10 +101,16 @@ export function createNameDust(hero, { still = false } = {}) {
   }
 
   function measure() {
-    // 0 no topo; 1 quando o nome chega perto do cabeçalho
+    // Se o nome já aparece na primeira tela (desktop), desfaz desde o topo.
+    // Se está mais abaixo (celular), só começa quando ele chega no meio da
+    // tela, para ser visto inteiro antes de virar poeira.
+    const vh = innerHeight;
     const top = name.getBoundingClientRect().top + scrollY;
-    const dist = Math.max(240, top * 0.8);
-    progress = Math.min(1, Math.max(0, scrollY / dist));
+    const h = name.offsetHeight;
+    const visibleAtLoad = top + h <= vh;
+    const start = visibleAtLoad ? 0 : top + h / 2 - vh * 0.55;
+    const dist = visibleAtLoad ? Math.max(240, top * 0.8) : Math.max(240, vh * 0.45);
+    progress = Math.min(1, Math.max(0, (scrollY - start) / dist));
   }
 
   function draw() {
