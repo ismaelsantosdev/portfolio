@@ -142,6 +142,7 @@ h1,h2,h3{font-weight:600;text-wrap:balance;letter-spacing:-.03em}
 .project h3{margin-top:10px;font-size:clamp(1.375rem,2.2vw,1.625rem);line-height:1.2}
 .project p{margin-top:10px;color:var(--ink-2);max-width:56ch;font-size:1rem}
 .project .stack{margin-top:14px;font-size:.875rem;color:var(--mute)}
+.project-link{align-self:flex-start;margin-top:4px}
 .next{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;aspect-ratio:4/3;border-radius:var(--radius);border:1px dashed #3a3c3f;padding:clamp(24px,4vw,48px)}
 .next h3{margin:0;font-size:clamp(1.5rem,2.8vw,2.125rem);line-height:1.15;max-width:14ch}
 .next p{margin:0;color:var(--ink-2);max-width:34ch}
@@ -220,6 +221,7 @@ h1,h2,h3{font-weight:600;text-wrap:balance;letter-spacing:-.03em}
   .project-meta{margin-top:16px}
   .project h3{margin-top:6px}
   .project .desc{margin-top:8px;font-size:.9375rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .project:has(.project-link) .desc{display:block;overflow:visible}
   .project .stack{margin-top:10px}
   .next{aspect-ratio:4/3;min-height:0;justify-content:center}
   .dots{display:flex;justify-content:center;gap:8px;margin-top:28px}

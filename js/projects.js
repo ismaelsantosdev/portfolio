@@ -17,6 +17,7 @@ function readProjects(host) {
   return [...host.querySelectorAll('.project')].map(el => {
     const img = el.querySelector('img');
     const status = el.querySelector('.status');
+    const link = el.querySelector('.project-link');
     return {
       id: el.dataset.id,
       cat: el.dataset.cat,
@@ -26,7 +27,8 @@ function readProjects(host) {
       label: el.querySelector('.label').textContent.trim(),
       title: el.querySelector('h3').textContent.trim(),
       desc: el.querySelector('.desc').textContent.trim(),
-      stack: el.querySelector('.stack').textContent.trim()
+      stack: el.querySelector('.stack').textContent.trim(),
+      link: link && { href: link.href, text: link.textContent.trim(), label: link.getAttribute('aria-label') }
     };
   });
 }
@@ -47,6 +49,7 @@ function Project({ p }) {
       <h3>${p.title}</h3>
       <p class="desc">${p.desc}</p>
       <p class="stack">${p.stack}</p>
+      ${p.link && html`<a class="text-link project-link" href=${p.link.href} target="_blank" rel="noopener" aria-label=${p.link.label}>${p.link.text} <${Arrow} /></a>`}
     </article>`;
 }
 

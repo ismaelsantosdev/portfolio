@@ -26,7 +26,7 @@ A young developer who combines code, design and AI to give small businesses a re
 
 - Services: landing pages, full business sites, digital design (Instagram art, carousels, short videos with AI, visual identity).
 - Process: conversation → layout approval → development → publication.
-- Web projects shown are prototypes / concept or study projects, not live sites. Never link them as live or imply real clients.
+- Web projects shown are prototypes / concept or study projects, not live sites. Never imply real clients. Exception: ORBE Relojoaria (fictional brand) is published as a concept demo and is linked, always labeled "Protótipo · projeto conceito".
 - Contact channels confirmed: WhatsApp +55 83 98716-4880, Instagram @ismaelsantos.dev, GitHub github.com/ismaelsantosdev. No LinkedIn or Workana yet: do not show them.
 
 ## Brand Commitments

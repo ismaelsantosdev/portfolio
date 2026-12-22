@@ -29,7 +29,7 @@ Geist 400/500/600 (Google Fonts), system fallback. Display: 600, tracking -0.03 
 ## Components
 
 - Buttons: lime pill for the single primary action (WhatsApp); everything else is a lime text link with chevron.
-- Project: image (radius 16) → status dot + label → title → description → stack line. No card chrome.
+- Project: image (radius 16) → status dot + label → title → description → stack line → optional "Abrir o site" text link (`.project-link`, only for projects that are online). No card chrome.
 - Avatar stage: 4:5, radius 20, background #101012 (same as the portrait's, so it floats). AI-generated 3D-style portrait (`img/avatar.webp`) split into layers: `avatar-base.webp` (irises removed), `avatar-iris.webp`, `avatar-maps.png` (R depth, G eye openings). Depth parallax turns the face slightly toward the cursor; irises move inside the eye openings. The cursor leaves a liquid trail that lays a translucent brand-lime veil (34%) over the portrait, with noisy edge, lens bend of the portrait at the edge and a faint rim. No hint label. Touch: tap/drag reveals. `avatar.webp` is the no-WebGL fallback.
 - Hero name: Geist 600 like the logo, tracking -0.02em, centered, sized by JS to 90% of the container width (`NAME_WIDTH` in dust.js). Crisp DOM text at rest; on scroll a canvas takes over and cuts the name into fragments that blow away left to right (~12% lime). Static under reduced motion.
 - Sobre: real photo only (`img/ismael-foto.webp`, 3:4, radius 16). No caricatures anywhere on the page.
