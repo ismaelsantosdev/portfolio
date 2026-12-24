@@ -1,6 +1,6 @@
 // Núcleo do site: sem dependências externas, então menu, cabeçalho e busca
-// funcionam mesmo se alguma CDN falhar. As bibliotecas (Lenis, GSAP, React,
-// Three.js) entram depois, por import dinâmico, como melhoria.
+// funcionam mesmo se alguma CDN falhar. As bibliotecas (Lenis, GSAP, React)
+// entram depois, por import dinâmico, como melhoria.
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HEADER_OFFSET = -64;
@@ -127,8 +127,9 @@ async function initMotion() {
   gsap.ticker.lagSmoothing(0);
 
   // Entrada da apresentação: o único momento coreografado da página
-  gsap.from('.hero-text > *', { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 });
-  gsap.from('.hero-stage', { y: 40, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.15 });
+  gsap.from('.hero-name, .hero-base', { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 });
+  // "aparecer." entra em foco por último: a palavra faz o que diz
+  gsap.from('.hero .accent', { opacity: 0, filter: 'blur(18px)', duration: 1, ease: 'expo.out', delay: 0.4, clearProps: 'opacity,filter' });
 
   revealOnScroll(gsap, '.about-photo, .about-text, .section-head, .demo, .service, .steps li, .contact .container > *');
   return { gsap, ScrollTrigger };
@@ -171,7 +172,7 @@ async function initGallery(motion) {
   }
 }
 
-/* Nome gigante que vira poeira com a rolagem (espera a fonte Geist para medir certo) */
+/* Palavra gigante que vira poeira com a rolagem (espera a fonte Geist para medir certo) */
 function initNameDust() {
   const hero = document.querySelector('.hero');
   if (!hero) return;
@@ -182,17 +183,17 @@ function initNameDust() {
 }
 initNameDust();
 
-/* Boneco 3D (Three.js) com olhar no cursor e reveal líquido da foto real */
-function initAvatar() {
-  const stage = document.querySelector('.hero-stage');
-  if (!stage) return;
-  import('./avatar.js')
-    .then(({ createAvatar }) => createAvatar(stage, { still }))
-    .catch(err => console.warn('[portfolio] boneco 3D indisponível, mantendo a foto', err));
+/* O Ismael sendo desenhado no hero */
+function initDesenho() {
+  const palco = document.querySelector('.palco.vai-desenhar');
+  if (!palco) return;
+  import('./desenho.js')
+    .then(({ desenhar }) => desenhar(palco))
+    .catch(err => { palco.classList.remove('vai-desenhar'); console.warn('[portfolio] desenho indisponível', err); });
 }
+initDesenho();
 
 (async () => {
-  initAvatar();
   let motion = null;
   try { motion = await initMotion(); }
   catch (err) { console.warn('[portfolio] animações indisponíveis', err); }

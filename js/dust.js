@@ -1,13 +1,13 @@
-// "Ismael Santos" gigante que se desfaz em poeira conforme a página rola.
-// Parado no topo, o nome é texto de verdade (nítido). Ao rolar, um canvas
-// assume: o nome é desenhado igual e cortado em pedacinhos, que se soltam da
-// esquerda para a direita e são levados pelo vento, alguns em verde-lima.
-// Sem canvas ou com "reduzir movimento", o nome só fica parado.
+// "PORTFÓLIO" gigante, atrás do Ismael, que se desfaz em poeira conforme a página rola.
+// Parado no topo, ela é texto de verdade (nítido). Ao rolar, um canvas
+// assume: a palavra é desenhada igual e cortada em pedacinhos, que se soltam da
+// esquerda para a direita e são levados pelo vento, alguns em branco.
+// Sem canvas ou com "reduzir movimento", a palavra só fica parada.
 
-const NAME_WIDTH = 0.9; // fração da largura do container que o nome ocupa
+const NAME_WIDTH = 1; // fração da largura do container que o nome ocupa
 
 export function fitName(name) {
-  // ajusta o tamanho da fonte para o nome ocupar quase toda a largura do container
+  // ajusta o tamanho da fonte para o nome ocupar a largura do container
   const wrap = name.parentElement;
   const cs = getComputedStyle(wrap);
   const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -32,7 +32,7 @@ export function createNameDust(hero, { still = false } = {}) {
   if (!ctx) return;
 
   let dpr = 1, ox = 0, oy = 0, bw = 0, bh = 0, cell = 4;
-  let ink = null, lime = null, bits = [];
+  let ink = null, claro = null, bits = [];
   let progress = 0, drawn = -1, queued = false;
 
   function build() {
@@ -47,7 +47,7 @@ export function createNameDust(hero, { still = false } = {}) {
     const cs = getComputedStyle(name);
     const size = parseFloat(cs.fontSize);
     const lineH = parseFloat(cs.lineHeight) || size * 0.9;
-    const pad = Math.ceil(size * 0.2);
+    const pad = Math.ceil(size * 0.32);
     // em pixels inteiros: assim o recorte de cada pedaço não deixa fiapos
     ox = Math.round((nr.left - hr.left - pad) * dpr);
     oy = Math.round((nr.top - hr.top - pad) * dpr);
@@ -70,7 +70,7 @@ export function createNameDust(hero, { still = false } = {}) {
       return c;
     };
     ink = paint(cs.color);
-    lime = paint(getComputedStyle(document.documentElement).getPropertyValue('--lime').trim() || '#b9ff36');
+    claro = paint(getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#f5f5f0');
 
     // corta em pedacinhos e guarda só os que têm tinta
     cell = Math.max(3, Math.round(Math.max(3, size / 38) * dpr));
@@ -91,7 +91,7 @@ export function createNameDust(hero, { still = false } = {}) {
           vy: -(90 + Math.random() * 320) * k * dpr,
           wob: (8 + Math.random() * 22) * k * dpr,
           seed: Math.random() * 6.28,
-          src: r < 0.12 ? lime : ink,
+          src: r < 0.12 ? claro : ink,
           shrink: 0.35 + Math.random() * 0.5
         });
       }
@@ -109,7 +109,7 @@ export function createNameDust(hero, { still = false } = {}) {
     const h = name.offsetHeight;
     const visibleAtLoad = top + h <= vh;
     const start = visibleAtLoad ? 0 : top + h / 2 - vh * 0.55;
-    const dist = visibleAtLoad ? Math.max(240, top * 0.8) : Math.max(240, vh * 0.45);
+    const dist = visibleAtLoad ? Math.max(340, top * 0.8) : Math.max(240, vh * 0.45);
     progress = Math.min(1, Math.max(0, (scrollY - start) / dist));
   }
 
