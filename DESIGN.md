@@ -31,9 +31,10 @@ Geist 400/500/600 (Google Fonts), system fallback. Display: 600, tracking -0.03 
 - Buttons: lime pill for the single primary action (WhatsApp); everything else is a lime text link with chevron.
 - Project: image (radius 16) → status dot + label → title → description → stack line → optional "Abrir o site" text link (`.project-link`, only for projects that are online). No card chrome.
 - Hero character (`.palco`, `js/desenho.js`, `img/hero/`): the illustrated Ismael from the posts, arms crossed, no white sticker outline (he rejected it), no puppet-like limb motion (rejected too). On entry his line art draws itself in lime, then color rises from the bottom; plays once and rests. Reduced motion / no JS / failure: finished art, static.
-- Hero word (`.hero-name`, "PORTFÓLIO"): Geist 600 in lime, behind the figure, sized by JS to the available width (`NAME_WIDTH` in dust.js). Crisp DOM text at rest; on scroll a canvas takes over and cuts the name into fragments that blow away left to right (~12% lime). Static under reduced motion.
+- Link preview: `img/previa-portfolio.jpg` (1200x630), rendered from the hero without nav and buttons; redo it if the hero changes.
+- Hero word (`.hero-name`, "PORTFÓLIO"; appears in sync with the figure, outline then color): Geist 600 in lime, behind the figure, sized by JS to the available width (`NAME_WIDTH` in dust.js). Crisp DOM text at rest; on scroll a canvas takes over and cuts the name into fragments that blow away left to right (~12% lime). Static under reduced motion.
 - Sobre: real photo only (`img/ismael-foto.webp`, 3:4, radius 16). The illustrated character stays in the hero.
-- Motion: hero entrance (GSAP; "aparecer." comes into focus last, from blur), search demo (typing, then results un-blur), section reveals on scroll (ScrollTrigger, once), Lenis smooth scroll. Everything static under reduced motion.
+- Motion: hero entrance (CSS; "aparecer." comes into focus last, from blur), search demo (typing, then results un-blur), section reveals on scroll (ScrollTrigger, once), Lenis smooth scroll. Everything static under reduced motion.
 
 ## Libraries (no build, ES modules via import map in index.html)
 

@@ -126,11 +126,6 @@ async function initMotion() {
   gsap.ticker.add(time => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Entrada da apresentação: o único momento coreografado da página
-  gsap.from('.hero-name, .hero-base', { y: 28, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 });
-  // "aparecer." entra em foco por último: a palavra faz o que diz
-  gsap.from('.hero .accent', { opacity: 0, filter: 'blur(18px)', duration: 1, ease: 'expo.out', delay: 0.4, clearProps: 'opacity,filter' });
-
   revealOnScroll(gsap, '.about-photo, .about-text, .section-head, .demo, .service, .steps li, .contact .container > *');
   return { gsap, ScrollTrigger };
 }

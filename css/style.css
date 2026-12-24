@@ -85,17 +85,25 @@ h1,h2,h3{font-weight:600;text-wrap:balance;letter-spacing:-.03em}
 .hero h1 .accent{display:inline-block;color:var(--lime)}
 .hero-lado .btn{margin-top:clamp(20px,3.4svh,32px)}
 
+/* entrada em CSS puro: a frase não pisca enquanto as bibliotecas carregam */
+.hero-base{animation:entra 1s var(--ease) backwards}
+.hero h1 .accent{animation:foco 1s var(--ease) .4s backwards}
+@keyframes entra{from{opacity:0;transform:translateY(28px)}}
+@keyframes foco{from{opacity:0;filter:blur(18px)}}
+
 /* O Ismael dos posts, desenhado na entrada (js/desenho.js) */
 .palco{position:absolute;bottom:0;left:50%;z-index:2;height:var(--fh);aspect-ratio:734/1000;translate:-50% 0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .palco img,.palco svg{position:absolute;inset:0;width:100%;height:100%}
 .palco svg{fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 /* se o desenho não começar em 4 s, a arte aparece sozinha */
-.vai-desenhar img{opacity:0;animation:garante .6s 4s forwards}
-.vai-desenhar.colorindo img{animation:none;-webkit-mask:linear-gradient(transparent 38%,#000 62%) 0 0/100% 300% no-repeat;mask:linear-gradient(transparent 38%,#000 62%) 0 0/100% 300% no-repeat}
+.vai-desenhar img,.hero:has(.vai-desenhar) .hero-name:first-child{opacity:0;animation:garante .6s 4s forwards}
+.vai-desenhar.colorindo img,.hero:has(.colorindo) .hero-name:first-child{animation:none;-webkit-mask:linear-gradient(transparent 38%,#000 62%) 0 0/100% 300% no-repeat;mask:linear-gradient(transparent 38%,#000 62%) 0 0/100% 300% no-repeat}
 @keyframes garante{to{opacity:1}}
 
 /* Palavra gigante que vira poeira com a rolagem (js/dust.js) */
-.hero-name{display:block;width:fit-content;font-size:min(var(--name-size,15vw),34svh);font-weight:600;line-height:.8;letter-spacing:-.04em;white-space:nowrap;color:var(--lime);padding-bottom:.06em;transition:none}
+.hero-name{display:block;width:fit-content;font-size:min(var(--name-size,15vw),34svh);font-weight:600;line-height:.8;letter-spacing:-.04em;white-space:nowrap;color:var(--lime);padding:.3em 0 .06em;margin-top:-.3em;transition:none}
+.hero-contorno{grid-area:1/1;color:transparent;-webkit-text-stroke:2px var(--lime)}
+.hero-word .hero-name:first-child{grid-area:1/1}
 .hero-name.is-dust{visibility:hidden}
 .name-dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 

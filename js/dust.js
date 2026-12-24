@@ -11,11 +11,11 @@ export function fitName(name) {
   const wrap = name.parentElement;
   const cs = getComputedStyle(wrap);
   const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  name.style.setProperty('--name-size', '100px');
+  wrap.style.setProperty('--name-size', '100px');
   const range = document.createRange();
   range.selectNodeContents(name);
   const w = range.getBoundingClientRect().width;
-  if (w > 0) name.style.setProperty('--name-size', `${(100 * avail / w) * NAME_WIDTH}px`);
+  if (w > 0) wrap.style.setProperty('--name-size', `${(100 * avail / w) * NAME_WIDTH}px`);
 }
 
 export function createNameDust(hero, { still = false } = {}) {
